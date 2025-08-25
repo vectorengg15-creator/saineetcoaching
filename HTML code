@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biology Fundamentals Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🔬 Biology Fundamentals Quiz</h1>
+    <p>Test your knowledge of basic biology concepts!</p>
+  </header>
+
+  <main>
+    <div id="quiz-container">
+      <div id="question-box">
+        <h2 id="question">Question text here</h2>
+        <ul id="options">
+          <!-- Options appear here -->
+        </ul>
+      </div>
+      <button id="next-btn" class="btn">Next</button>
+    </div>
+
+    <div id="result-box" class="hidden">
+      <h2>Your Score:</h2>
+      <p id="score"></p>
+      <button id="restart-btn" class="btn">Restart Quiz</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 My Biology Quiz Website</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
