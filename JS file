@@ -1,0 +1,202 @@
+// sample biology questions
+const questions = [
+  {
+    question: "Which is the basic unit of life?",
+    options: ["Tissue", "Cell", "Organ", "Atom"],
+    answer: 1
+  },
+  {
+    question: "What carries genetic information?",
+    options: ["Ribosome", "Nucleus", "DNA", "Mitochondria"],
+    answer: 2
+  },
+  {
+    question: "Green pigment in plants is called?",
+    options: ["Hemoglobin", "Chlorophyll", "Carotene", "Xanthophyll"],
+    answer: 1
+  },
+  {
+    question: "Which gas do plants release during photosynthesis?",
+    options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"],
+    answer: 1
+  },
+  {
+    question: "In humans, where does digestion begin?",
+    options: ["Stomach", "Mouth", "Small intestine", "Large intestine"],
+    answer: 1
+  },
+  {
+    question: "Green pigment in plants is called?",
+    options: ["Hemoglobin", "Chlorophyll", "Carotene", "Xanthophyll"],
+    answer: 1
+  },
+  {
+    question: "Which process in plants is responsible for the release of oxygen?",
+    options: ["Respiration", "Photosynthesis", "Transpiration", "Fermentation"],
+    answer: 1
+  },
+  {
+    question: "The functional unit of the kidney is?",
+    options: ["Neuron", "Nephron", "Alveoli", "Glomerulus"],
+    answer: 1
+  },
+  {
+    question: "Which part of the human brain controls balance and posture?",
+    options: ["Cerebrum", "Cerebellum", "Medulla", "Pons"],
+    answer: 1
+  },
+  {
+    question: "Which of the following is not a greenhouse gas?",
+    options: ["Carbon dioxide", "Methane", "Oxygen", "Nitrous oxide"],
+    answer: 2
+  },
+  {
+    question: "Which structure is the site of protein synthesis?",
+    options: ["Nucleus", "Ribosome", "Mitochondria", "Lysosome"],
+    answer: 1
+  },
+  {
+    question: "Which blood cells are called soldiers of the body?",
+    options: ["RBC", "WBC", "Platelets", "Plasma"],
+    answer: 1
+  },
+  {
+    question: "Which vitamin is synthesized in the skin by sunlight?",
+    options: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"],
+    answer: 2
+  },
+  {
+    question: "Which plant hormone is responsible for cell elongation?",
+    options: ["Auxin", "Cytokinin", "Ethylene", "Abscisic acid"],
+    answer: 0
+  },
+  {
+    question: "Which organelle is called the powerhouse of the cell?",
+    options: ["Chloroplast", "Mitochondria", "Golgi body", "Endoplasmic reticulum"],
+    answer: 1
+  },
+  {
+    question: "Pollination by wind is called?",
+    options: ["Anemophily", "Entomophily", "Ornithophily", "Hydrophily"],
+    answer: 0
+  },
+  {
+    question: "What is the genetic material in retroviruses?",
+    options: ["DNA", "RNA", "Protein", "Lipid"],
+    answer: 1
+  },
+  {
+    question: "Which enzyme unwinds DNA during replication?",
+    options: ["DNA polymerase", "RNA polymerase", "Helicase", "Ligase"],
+    answer: 2
+  },
+  {
+    question: "The process of copying mRNA from DNA is called?",
+    options: ["Replication", "Transcription", "Translation", "Translocation"],
+    answer: 1
+  },
+  {
+    question: "Darwin’s theory of evolution is based on?",
+    options: ["Acquired characters", "Natural selection", "Use and disuse", "Inheritance of traits"],
+    answer: 1
+  },
+  {
+    question: "Which type of immunity is provided by vaccines?",
+    options: ["Natural passive", "Artificial active", "Natural active", "Artificial passive"],
+    answer: 1
+  },
+  {
+    question: "Which tissue transports food in plants?",
+    options: ["Xylem", "Phloem", "Cambium", "Epidermis"],
+    answer: 1
+  },
+  {
+    question: "Which blood group is called the universal donor?",
+    options: ["A", "B", "AB", "O"],
+    answer: 3
+  },
+  {
+    question: "Which gas is essential for photosynthesis?",
+    options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"],
+    answer: 1
+  },
+  {
+    question: "Which process converts glucose into pyruvate?",
+    options: ["Photosynthesis", "Glycolysis", "Krebs cycle", "Fermentation"],
+    answer: 1
+  }
+  
+];
+
+let currentQ = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const nextBtn = document.getElementById("next-btn");
+const resultBox = document.getElementById("result-box");
+const quizContainer = document.getElementById("quiz-container");
+const scoreEl = document.getElementById("score");
+const restartBtn = document.getElementById("restart-btn");
+
+function loadQuestion() {
+  const q = questions[currentQ];
+  questionEl.textContent = q.question;
+  optionsEl.innerHTML = "";
+
+  q.options.forEach((opt, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.textContent = opt;
+    btn.classList.add("option-btn");
+    btn.onclick = () => checkAnswer(i, btn);
+    li.appendChild(btn);
+    optionsEl.appendChild(li);
+  });
+
+  nextBtn.style.display = "none";
+}
+
+function checkAnswer(selected, btn) {
+  const correctIndex = questions[currentQ].answer;
+
+  // disable all buttons
+  const allBtns = document.querySelectorAll(".option-btn");
+  allBtns.forEach(b => (b.disabled = true));
+
+  if (selected === correctIndex) {
+    btn.classList.add("correct");
+    score++;
+  } else {
+    btn.classList.add("wrong");
+    allBtns[correctIndex].classList.add("correct");
+  }
+
+  nextBtn.style.display = "inline-block";
+}
+
+function showResult() {
+  quizContainer.classList.add("hidden");
+  resultBox.classList.remove("hidden");
+  scoreEl.textContent = `${score} / ${questions.length}`;
+}
+
+nextBtn.addEventListener("click", () => {
+  currentQ++;
+  if (currentQ < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+});
+
+restartBtn.addEventListener("click", () => {
+  currentQ = 0;
+  score = 0;
+  resultBox.classList.add("hidden");
+  quizContainer.classList.remove("hidden");
+  loadQuestion();
+});
+
+// start quiz
+loadQuestion();
